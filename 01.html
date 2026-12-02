@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="it" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Esplora il Progetto - Griglia Interattiva</title>
+    <!-- Caricamento di Tailwind CSS per uno stile moderno, pulito e responsive -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Caricamento del font Inter da Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Caricamento delle icone Phosphor per elementi grafici puliti -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            900: '#312e81',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-brand-500 selection:text-white flex flex-col min-h-screen">
+
+    <!-- ===================================================================== -->
+    <!-- BARRA DI NAVIGAZIONE SUPERIORE (Fissa in alto)                        -->
+    <!-- ===================================================================== -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-white/85 backdrop-blur-md border-b border-slate-200 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo / Titolo Sito -->
+                <a href="#sezione-1" onclick="navigaASezione('sezione-1')" class="flex items-center gap-2 font-bold text-xl text-slate-900 hover:text-brand-600 transition-colors">
+                    <div class="w-8 h-8 rounded-lg bg-brand-600 text-white flex items-center justify-center shadow-sm">
+                        <i class="ph ph-squares-four text-xl"></i>
+                    </div>
+                    <span>Portfolio<span class="text-brand-600">15</span></span>
+                </a>
+
+                <!-- Link di Navigazione Desktop -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <button onclick="navigaASezione('sezione-1')" class="text-sm font-medium text-slate-600 hover:text-brand-600 transition-colors">
+                        1. Introduzione
+                    </button>
+                    <button onclick="navigaASezione('sezione-2')" class="text-sm font-medium text-slate-600 hover:text-brand-600 transition-colors">
+                        2. Esplora i 15 Elementi
+                    </button>
+                    <button onclick="navigaASezione('sezione-3')" class="text-sm font-medium text-slate-600 hover:text-brand-600 transition-colors">
+                        3. Info & Contatti
+                    </button>
+                </nav>
+
+                <!-- Pulsante Menu Mobile -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" aria-label="Apri menu" class="p-2 rounded-lg text-slate-600 hover:bg-slate-100 focus:outline-none">
+                        <i class="ph ph-list text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Mobile a discesa -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-4 space-y-2 shadow-lg">
+            <button onclick="navigaASezione('sezione-1'); toggleMobileMenu()" class="block w-full text-left px-3 py-2 rounded-lg text-base font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-600">
+                1. Introduzione
+            </button>
+            <button onclick="navigaASezione('sezione-2'); toggleMobileMenu()" class="block w-full text-left px-3 py-2 rounded-lg text-base font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-600">
+                2. Esplora i 15 Elementi
+            </button>
+            <button onclick="navigaASezione('sezione-3'); toggleMobileMenu()" class="block w-full text-left px-3 py-2 rounded-lg text-base font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-600">
+                3. Info & Contatti
+            </button>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- CONTENITORE PRINCIPALE (Vista Home a 3 Sezioni)                       -->
+    <!-- ===================================================================== -->
+    <main id="main-view" class="flex-grow pt-16">
+
+        <!-- ----------------------------------------------------------------- -->
+        <!-- SEZIONE 1: HOME / INTRODUZIONE (Hero Section)                     -->
+        <!-- ----------------------------------------------------------------- -->
+        <section id="sezione-1" class="min-h-[calc(100vh-4rem)] flex items-center justify-center bg-gradient-to-br from-slate-50 via-white to-brand-50 border-b border-slate-200 px-4 sm:px-6 lg:px-8 py-20">
+            <div class="max-w-4xl mx-auto text-center">
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-100 text-brand-700 text-xs sm:text-sm font-semibold mb-6 shadow-sm">
+                    <span class="w-2 h-2 rounded-full bg-brand-600 animate-pulse"></span>
+                    Architettura Web Pronta per GitHub Pages
+                </div>
+                
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight mb-6 leading-tight">
+                    Esplora i Nostri <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 to-indigo-500">15 Moduli Interattivi</span>
+                </h1>
+                
+                <p class="text-lg sm:text-xl text-slate-600 mb-10 max-w-2xl mx-auto leading-relaxed">
+                    Benvenuto nella piattaforma espositiva. Naviga attraverso le tre sezioni principali o accedi direttamente alla griglia per scoprire i dettagli approfonditi di ciascun elemento.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <button onclick="navigaASezione('sezione-2')" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-base shadow-lg shadow-brand-500/30 hover:shadow-xl hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2">
+                        <span>Vai ai 15 Quadrotti</span>
+                        <i class="ph ph-arrow-down text-lg"></i>
+                    </button>
+                    <button onclick="navigaASezione('sezione-3')" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 font-semibold text-base shadow-sm transition-all flex items-center justify-center gap-2">
+                        <span>Informazioni</span>
+                        <i class="ph ph-info text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ----------------------------------------------------------------- -->
+        <!-- SEZIONE 2: GRIGLIA INTERATTIVA (15 Quadrotti Selezionabili)       -->
+        <!-- ----------------------------------------------------------------- -->
+        <section id="sezione-2" class="min-h-screen py-24 px-4 sm:px-6 lg:px-8 bg-white border-b border-slate-200 scroll-mt-16">
+            <div class="max-w-7xl mx-auto">
+                <!-- Intestazione Sezione 2 -->
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <span class="text-brand-600 font-bold tracking-wider uppercase text-sm">Sezione Due</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 mt-2 mb-4">
+                        Seleziona un Quadrotto
+                    </h2>
+                    <p class="text-slate-600 text-base sm:text-lg">
+                        Clicca su uno qualsiasi dei 15 elementi sottostanti per aprire la sua pagina descrittiva dedicata con scheda tecnica e approfondimenti.
+                    </p>
+                </div>
+
+                <!-- Griglia dei 15 Quadrotti (Generata dinamicamente via JS per facilità di personalizzazione) -->
+                <div id="grid-container" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
+                    <!-- I 15 quadrotti verranno inseriti qui dallo script -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ----------------------------------------------------------------- -->
+        <!-- SEZIONE 3: CONTATTI / INFO                                        -->
+        <!-- ----------------------------------------------------------------- -->
+        <section id="sezione-3" class="py-24 px-4 sm:px-6 lg:px-8 bg-slate-900 text-white scroll-mt-16">
+            <div class="max-w-7xl mx-auto">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <!-- Colonna Sinistra: Informazioni -->
+                    <div>
+                        <span class="text-brand-400 font-bold tracking-wider uppercase text-sm">Sezione Tre</span>
+                        <h2 class="text-3xl sm:text-4xl font-bold mt-2 mb-6">
+                            Informazioni & Contatti
+                        </h2>
+                        <p class="text-slate-300 text-base sm:text-lg mb-8 leading-relaxed">
+                            Questo progetto è strutturato in un singolo file HTML autonomo. Utilizza un sistema di navigazione basato sugli hash dell'URL, garantendo piena compatibilità con l'hosting statico di GitHub Pages senza errori di caricamento.
+                        </p>
+
+                        <div class="space-y-4">
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-lg bg-slate-800 flex items-center justify-center text-brand-400 shrink-0 mt-1">
+                                    <i class="ph ph-github-logo text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-white">Pronto per GitHub</h4>
+                                    <p class="text-sm text-slate-400">Carica questo file come <code class="text-brand-300">index.html</code> nella tua repository e attiva GitHub Pages.</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-lg bg-slate-800 flex items-center justify-center text-brand-400 shrink-0 mt-1">
+                                    <i class="ph ph-sliders-horizontal text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-white">Facile da Personalizzare</h4>
+                                    <p class="text-sm text-slate-400">Modifica l'array <code class="text-brand-300">datiQuadrotti</code> nel codice per cambiare titoli, testi e immagini.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Colonna Destra: Form di Contatto Interattivo -->
+                    <div class="bg-slate-800 p-6 sm:p-8 rounded-2xl border border-slate-700 shadow-xl">
+                        <h3 class="text-xl font-bold mb-6">Invia un Messaggio</h3>
+                        <form id="contact-form" onsubmit="gestisciInvioForm(event)" class="space-y-4">
+                            <div>
+                                <label for="nome" class="block text-sm font-medium text-slate-300 mb-1">Nome Completo</label>
+                                <input type="text" id="nome" required placeholder="Mario Rossi" class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-brand-500 transition-colors">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-sm font-medium text-slate-300 mb-1">Indirizzo Email</label>
+                                <input type="email" id="email" required placeholder="mario.rossi@esempio.it" class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-brand-500 transition-colors">
+                            </div>
+                            <div>
+                                <label for="messaggio" class="block text-sm font-medium text-slate-300 mb-1">Messaggio</label>
+                                <textarea id="messaggio" rows="3" required placeholder="Scrivi qui la tua richiesta..." class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-brand-500 transition-colors"></textarea>
+                            </div>
+                            <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-semibold transition-colors shadow-lg flex items-center justify-center gap-2">
+                                <span>Invia Richiesta</span>
+                                <i class="ph ph-paper-plane-right text-lg"></i>
+                            </button>
+                        </form>
+                        <!-- Messaggio di conferma invio (sostituisce alert()) -->
+                        <div id="form-feedback" class="hidden mt-4 p-4 rounded-xl bg-emerald-500/20 border border-emerald-500/50 text-emerald-300 text-sm flex items-center gap-3">
+                            <i class="ph ph-check-circle text-xl shrink-0"></i>
+                            <span>Grazie! Il tuo messaggio è stato registrato con successo.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- PAGINA DESCRITTIVA DEDICATA (Vista Dettaglio Singolo Quadrotto)       -->
+    <!-- Nascosta di default, attivata tramite URL Hash (#elemento-1 ... 15)   -->
+    <!-- ===================================================================== -->
+    <section id="detail-view" class="hidden flex-grow pt-24 pb-20 px-4 sm:px-6 lg:px-8 bg-slate-50">
+        <div class="max-w-4xl mx-auto">
+            <!-- Barra superiore con pulsante Torna alla Griglia -->
+            <div class="mb-8 flex flex-wrap items-center justify-between gap-4">
+                <button onclick="tornaAllaGriglia()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-800 font-semibold border border-slate-300 shadow-sm transition-all group">
+                    <i class="ph ph-arrow-left text-lg group-hover:-translate-x-1 transition-transform"></i>
+                    <span>Torna alla griglia</span>
+                </button>
+
+                <!-- Indicatore di navigazione rapida tra gli elementi -->
+                <div class="flex items-center gap-2">
+                    <button id="btn-prev-item" class="p-2.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 disabled:opacity-40 disabled:cursor-not-allowed transition-colors" title="Elemento precedente">
+                        <i class="ph ph-caret-left text-lg"></i>
+                    </button>
+                    <span id="detail-counter" class="text-sm font-semibold text-slate-500 px-2">1 / 15</span>
+                    <button id="btn-next-item" class="p-2.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 disabled:opacity-40 disabled:cursor-not-allowed transition-colors" title="Elemento successivo">
+                        <i class="ph ph-caret-right text-lg"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Scheda Contenuto Dedicata -->
+            <article class="bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden">
+                <!-- Banner / Immagine Segnaposto -->
+                <div class="relative h-64 sm:h-80 bg-slate-900 overflow-hidden">
+                    <img id="detail-image" src="" alt="Immagine elemento" class="w-full h-full object-cover opacity-90 transition-transform duration-500 hover:scale-105">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/20 to-transparent"></div>
+                    <div class="absolute bottom-6 left-6 right-6 flex items-end justify-between">
+                        <div>
+                            <span id="detail-badge" class="inline-block px-3 py-1 rounded-lg bg-brand-600 text-white text-xs font-bold uppercase tracking-wider mb-2 shadow">
+                                Categoria
+                            </span>
+                            <h1 id="detail-title" class="text-3xl sm:text-4xl font-extrabold text-white">
+                                Titolo Elemento
+                            </h1>
+                        </div>
+                        <div id="detail-icon-box" class="hidden sm:flex w-14 h-14 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 text-white items-center justify-center text-3xl">
+                            <i class="ph ph-cube"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Corpo della Descrizione -->
+                <div class="p-6 sm:p-10">
+                    <div class="prose max-w-none">
+                        <h2 class="text-xl font-bold text-slate-900 mb-3">Panoramica Generale</h2>
+                        <p id="detail-summary" class="text-lg text-slate-600 font-medium mb-6 leading-relaxed">
+                            Sottotitolo descrittivo dell'elemento selezionato.
+                        </p>
+                        
+                        <h3 class="text-lg font-bold text-slate-900 mb-3">Descrizione Approfondita</h3>
+                        <p id="detail-description" class="text-slate-600 leading-relaxed mb-8">
+                            Testo completo e dettagliato dell'elemento.
+                        </p>
+                    </div>
+
+                    <!-- Box Dettagli Tecnici -->
+                    <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200">
+                        <h3 class="text-sm font-bold uppercase tracking-wider text-slate-500 mb-4 flex items-center gap-2">
+                            <i class="ph ph-list-checks text-brand-600 text-lg"></i>
+                            Specifiche e Dettagli Tecnici
+                        </h3>
+                        <dl id="detail-specs" class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <!-- Specifiche inserite dinamicamente -->
+                        </dl>
+                    </div>
+
+                    <!-- Pulsante inferiore per tornare indietro comodamente -->
+                    <div class="mt-10 pt-6 border-t border-slate-100 flex justify-center">
+                        <button onclick="tornaAllaGriglia()" class="px-8 py-3.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold shadow-md transition-all flex items-center gap-2">
+                            <i class="ph ph-grid-four text-lg"></i>
+                            <span>Torna alla griglia dei 15 elementi</span>
+                        </button>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- FOOTER                                                                -->
+    <!-- ===================================================================== -->
+    <footer class="bg-slate-950 text-slate-400 py-8 px-4 border-t border-slate-800 text-center text-sm">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
+            <p>&copy; 2026 Portfolio15. Tutti i diritti riservati.</p>
+            <p>Progettato per GitHub Pages &bull; Single Page Application</p>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- LOGICA JAVASCRIPT (Dati dei 15 Quadrotti + Routing SPA senza 404)     -->
+    <!-- ===================================================================== -->
+    <script>
+        /**
+         * 1. DATABASE DEI 15 QUADROTTI
+         * Puoi personalizzare facilmente ogni singolo oggetto di questo array
+         * modificando titolo, categoria, icona, immagine e testi descrittivi.
+         */
+        const datiQuadrotti = [
+            {
+                id: 1,
+                titolo: "Elemento 1: Analisi Dati",
+                categoria: "Strategia",
+                icona: "ph-chart-line-up",
+                riassunto: "Raccolta, elaborazione e interpretazione dei flussi informativi aziendali.",
+                descrizione: "Questo modulo si occupa dell'acquisizione strutturata dei dati provenienti da molteplici fonti. Attraverso algoritmi di pulizia e normalizzazione, trasformiamo dati grezzi in indicatori chiave di prestazione (KPI) chiari e immediatamente azionabili per il supporto alle decisioni strategiche.",
+                immagine: "https://placehold.co/1000x500/4f46e5/ffffff?text=01+-+Analisi+Dati",
+                specifiche: [
+                    { etichetta: "Codice Modulo", valore: "MOD-001" },
+                    { etichetta: "Stato", valore: "Attivo / Verificato" },
+                    { etichetta: "Priorità", valore: "Alta" }
+                ]
+            },
+            {
+                id: 2,
+                titolo: "Elemento 2: Architettura Cloud",
+                categoria: "Infrastruttura",
+                icona: "ph-cloud-check",
+                riassunto: "Progettazione di ambienti scalabili, resilienti e distribuiti.",
+                descrizione: "L'infrastruttura cloud garantisce continuità operativa e adattabilità automatica ai picchi di traffico. Utilizziamo microservizi containerizzati e bilanciamento del carico geografico per assicurare tempi di latenza minimi e massima sicurezza dei dati.",
+                immagine: "https://placehold.co/1000x500/0284c7/ffffff?text=02+-+Architettura+Cloud",
+                specifiche: [
+                    { etichetta: "Codice Modulo", valore: "MOD-002" },
+                    { etichetta: "Uptime Garantito", valore: "99.99%" },
+                    { etichetta: "Regione", valore: "EU-Central" }
+                ]
+            },
+            {
+                id: 3,
+                titolo: "Elemento 3: Design UI/UX",
+                categoria: "Progettazione",
+                icona: "ph-bezier-curve",
+                riassunto: "Creazione di interfacce intuitive centrate sull'esperienza dell'utente.",
+                descrizione: "Ogni componente visivo è studiato per ridurre il carico cognitivo e facilitare l'interazione su qualsiasi dispositivo. Dal wireframe iniziale al prototipo ad alta fedeltà, seguiamo rigorosi standard di accessibilità e coerenza tipografica.",
+                immagine: "https://placehold.co/1000x500/7c3aed/ffffff?text=03+-+Design+UI%2FUX",
+                specifiche: [
+                    { etichetta: "Codice Modulo", valore: "MOD-003" },
+                    { etichetta: "Standard", valore: "WCAG 2.1 AA" },
+                    { etichetta: "Sistema", valore: "Design Tokens" }
+                ]
+            },
+            {
+                id: 4,
+                titolo: "Elemento 4: Sicurezza Informatica",
+                categoria: "Protezione",
+                icona: "ph-shield-check",
+                riassunto: "Protocolli avanzati di crittografia e difesa perimetrale.",
+                descrizione: "La protezione delle informazioni è integrata in ogni fase dello sviluppo. Implementiamo autenticazione a più fattori, crittografia end-to-end e monitoraggio continuo delle vulnerabilità per prevenire accessi non autorizzati.",
+                immagine: "https://placehold.co/1000x500/059669/ffffff?text=04+-+Sicurezza+Informatica",
+                specifiche: [
+                    { etichetta: "Codice Modulo", valore: "MOD-004" },
+                    { etichetta: "Crittografia", valore: "AES-256 / TLS 1.3" },
+                    { etichetta: "Audit", valore: "Trimestrale" }
+                ]
+            },
+            {
+                id: 5,
+                titolo: "Elemento 5: Automazione Processi",
+                categoria: "Efficienza",
+                icona: "ph-robot",
+                riassunto: "Ottimizzazione dei flussi di lavoro ripetitivi tramite script e bot.",
+                descrizione: "Riduciamo gli errori manuali e i tempi di esecuzione automatizzando le operazioni ricorrenti. I nostri flussi di lavoro integrano API esterne, notifiche istantanee e generazione automatica di report periodici.",
+                immagine: "https://placehold.co/1000x500/d97706/ffffff?text=05+-+Automazione+Processi",
+                specifiche: [
+                    { etichetta: "Codice Modulo", valore: "MOD-005" },
+                    { etichetta: "Risparmio Tempo", valore: "+65%" },
+                    { etichetta: "Integrazioni", valore: "REST / Webhooks" }
+                ]
+            },
+            {
+                id: 6,
+                titolo: "Elemento 6: Sviluppo Mobile",
+                categoria: "Applicazioni",
+                icona: "ph-device-mobile",
+                riassunto: "Soluzioni native e Progressive Web App ad alte prestazioni.",
+                descrizione: "Progettiamo esperienze fluide ottimizzate per smartphone e tablet. Grazie all'approccio mobile-first e alla sincronizzazione offline, gli utenti possono operare in mobilità senza interruzioni.",
+                immagine: "https://placehold.co/1000x500/e11d48/ffffff?text=06+-+Sviluppo+Mobile",
+                specifiche: [
+                    { etichetta: "Codice Modulo", valore: "MOD-006" },
+                    { etichetta: "Piattaforme", valore: "iOS / Android / PWA" },
+                    { etichetta: "Performance", valore: "60 FPS" }
+                ]
+            },
+            {
+                id: 7,
+                titolo: "Elemento 7: Intelligenza Artificiale",
+                categoria: "Innovazione",
+                icona: "ph-brain",
+                riassunto: "Modelli predittivi ed elaborazione del linguaggio naturale.",
+                descrizione: "Integriamo reti neurali e modelli di machine learning per classificare contenuti, prevedere trend futuri e offrire assistenti virtuali capaci di comprendere il contesto delle richieste degli utenti.",
+                immagine: "https://placehold.co/1000x500/4338ca/ffffff?text=07+-+Intelligenza+Artificiale",
+                specifiche: [
+                    { etichetta: "Codice Modulo", valore: "MOD-007" },
+                    { etichetta: "Modello", valore: "NLP & Predittivo" },
+                    { etichetta: "Accuratezza", valore: "94.5%" }
+                ]
+            },
+            {
+                id: 8,
+                titolo: "Elemento 8: Database Relazionali",
+                categoria: "Archiviazione",
+                icona: "ph-database",
+                riassunto: "Gestione transazionale ad alta integrità e query ottimizzate.",
+                descrizione: "Strutturiamo basi di dati solide con indicizzazione avanzata, backup incrementali automatizzati e replicazione in tempo reale per garantire che nessuna informazione venga mai persa.",
+                immagine: "https://placehold.co/1000x500/0f766e/ffffff?text=08+-+Database+Relazionali",
+                specifiche: [
+                    { etichetta: "Codice Modulo", valore: "MOD-008" },
+                    { etichetta: "Backup", valore: "Ogni 6 ore" },
+                    { etichetta: "Conformità", valore: "ACID" }
+                ]
+            },
+            {
+                id: 9,
+                titolo: "Elemento 9: Integrazione API",
+                categoria: "Connettività",
+                icona: "ph-plugs-connected",
+                riassunto: "Interoperabilità fluida tra piattaforme e servizi di terze parti.",
+                descrizione: "Creiamo gateway API documentati e sicuri che permettono ai diversi software aziendali di dialogare in tempo reale, eliminando i silos informativi e sincronizzando gli archivi.",
+                immagine: "https://placehold.co/1000x500/2563eb/ffffff?text=09+-+Integrazione+API",
+                specifiche: [
+                    { etichetta: "Codice Modulo", valore: "MOD-009" },
+                    { etichetta: "Protocollo", valore: "REST / GraphQL" },
+                    { etichetta: "Rate Limit", valore: "1000 req/min" }
+                ]
+            },
+            {
+                id: 10,
+                titolo: "Elemento 10: E-Commerce & Pagamenti",
+                categoria: "Commercio",
+                icona: "ph-shopping-cart",
+                riassunto: "Piattaforme di vendita digitale con checkout rapido e sicuro.",
+                descrizione: "Gestione completa del catalogo prodotti, carrello persistente, calcolo automatico delle imposte e integrazione con i principali gateway di pagamento internazionali.",
+                immagine: "https://placehold.co/1000x500/9333ea/ffffff?text=10+-+E-Commerce",
+                specifiche: [
+                    { etichetta: "Codice Modulo", valore: "MOD-010" },
+                    { etichetta: "Sicurezza", valore: "PCI-DSS Compliant" },
+                    { etichetta: "Valute", valore: "Multi-valuta" }
+                ]
+            },
+            {
+                id: 11,
+                titolo: "Elemento 11: Ottimizzazione SEO",
+                categoria: "Visibilità",
+                icona: "ph-magnifying-glass",
+                riassunto: "Posizionamento organico sui motori di ricerca e performance web.",
+                descrizione: "Ottimizziamo la struttura semantica del codice, i tempi di caricamento (Core Web Vitals) e i metadati strutturati per massimizzare la visibilità naturale dei contenuti.",
+                immagine: "https://placehold.co/1000x500/16a34a/ffffff?text=11+-+Ottimizzazione+SEO",
+                specifiche: [
+                    { etichetta: "Codice Modulo", valore: "MOD-011" },
+                    { etichetta: "Lighthouse Score", valore: "98 / 100" },
+                    { etichetta: "Schema", valore: "JSON-LD Integrato" }
+                ]
+            },
+            {
+                id: 12,
+                titolo: "Elemento 12: Internet of Things",
+                categoria: "Hardware",
+                icona: "ph-cpu",
+                riassunto: "Telemetria e controllo remoto di sensori e dispositivi connessi.",
+                descrizione: "Raccolta dati in tempo reale da sensori ambientali e industriali tramite protocolli leggeri MQTT, con dashboard di controllo per il monitoraggio dello stato dei dispositivi.",
+                immagine: "https://placehold.co/1000x500/ea580c/ffffff?text=12+-+Internet+of+Things",
+                specifiche: [
+                    { etichetta: "Codice Modulo", valore: "MOD-012" },
+                    { etichetta: "Protocollo", valore: "MQTT / WebSocket" },
+                    { etichetta: "Latenza", valore: "< 50ms" }
+                ]
+            },
+            {
+                id: 13,
+                titolo: "Elemento 13: Formazione & Docs",
+                categoria: "Supporto",
+                icona: "ph-book-open-text",
+                riassunto: "Documentazione tecnica interattiva e guide all'uso.",
+                descrizione: "Manuali dettagliati, tutorial passo-passo e ambienti sandbox per permettere ai team di padroneggiare rapidamente ogni strumento e ridurre i tempi di onboarding.",
+                immagine: "https://placehold.co/1000x500/0891b2/ffffff?text=13+-+Documentazione",
+                specifiche: [
+                    { etichetta: "Codice Modulo", valore: "MOD-013" },
+                    { etichetta: "Formato", valore: "Markdown / Web" },
+                    { etichetta: "Lingue", valore: "IT / EN" }
+                ]
+            },
+            {
+                id: 14,
+                titolo: "Elemento 14: Quality Assurance",
+                categoria: "Testing",
+                icona: "ph-check-square-offset",
+                riassunto: "Test automatizzati end-to-end per garantire zero regressioni.",
+                descrizione: "Ogni rilascio attraversa una suite completa di test unitari, di integrazione e di carico per verificare il corretto funzionamento su tutti i browser e risoluzioni.",
+                immagine: "https://placehold.co/1000x500/be123c/ffffff?text=14+-+Quality+Assurance",
+                specifiche: [
+                    { etichetta: "Codice Modulo", valore: "MOD-014" },
+                    { etichetta: "Copertura Test", valore: "92%" },
+                    { etichetta: "Pipeline", valore: "CI/CD Automatizzata" }
+                ]
+            },
+            {
+                id: 15,
+                titolo: "Elemento 15: Sostenibilità Digitale",
+                categoria: "Green IT",
+                icona: "ph-leaf",
+                riassunto: "Riduzione dell'impronta energetica del software e dei server.",
+                descrizione: "Progettiamo codice leggero ed efficiente che riduce il consumo di CPU e banda, contribuendo a diminuire le emissioni di CO2 legate all'infrastruttura digitale.",
+                immagine: "https://placehold.co/1000x500/15803d/ffffff?text=15+-+Sostenibilita+Digitale",
+                specifiche: [
+                    { etichetta: "Codice Modulo", valore: "MOD-015" },
+                    { etichetta: "Peso Pagina", valore: "< 150 KB" },
+                    { etichetta: "Classe Energetica", valore: "A+" }
+                ]
+            }
+        ];
+
+        // Riferimenti agli elementi del DOM
+        const mainView = document.getElementById('main-view');
+        const detailView = document.getElementById('detail-view');
+        const gridContainer = document.getElementById('grid-container');
+
+        /**
+         * 2. GENERAZIONE DELLA GRIGLIA DEI 15 QUADROTTI
+         * Crea dinamicamente le 15 card nella Sezione 2.
+         */
+        function renderizzaGriglia() {
+            gridContainer.innerHTML = '';
+
+            datiQuadrotti.forEach((item) => {
+                const card = document.createElement('a');
+                // Usiamo l'attributo href con hash (#elemento-X) per un routing pulito e accessibile
+                card.href = `#elemento-${item.id}`;
+                card.className = "group relative bg-slate-50 hover:bg-white rounded-2xl p-6 border border-slate-200 hover:border-brand-500 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between cursor-pointer";
+                
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-brand-100 text-brand-700 font-bold text-sm group-hover:bg-brand-600 group-hover:text-white transition-colors">
+                                ${String(item.id).padStart(2, '0')}
+                            </span>
+                            <i class="ph ${item.icona} text-2xl text-slate-400 group-hover:text-brand-600 transition-colors"></i>
+                        </div>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-brand-600 block mb-1">
+                            ${item.categoria}
+                        </span>
+                        <h3 class="text-lg font-bold text-slate-900 group-hover:text-brand-700 transition-colors mb-2">
+                            ${item.titolo.replace(/^Elemento \d+:\s*/, '')}
+                        </h3>
+                        <p class="text-sm text-slate-600 line-clamp-2">
+                            ${item.riassunto}
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-200/70 flex items-center justify-between text-xs font-semibold text-brand-600">
+                        <span>Apri scheda</span>
+                        <i class="ph ph-arrow-right text-base group-hover:translate-x-1 transition-transform"></i>
+                    </div>
+                `;
+
+                gridContainer.appendChild(card);
+            });
+        }
+
+        /**
+         * 3. ROUTING SPA BASATO SU HASH (Compatibile al 100% con GitHub Pages)
+         * Gestisce il passaggio tra la vista principale (3 sezioni) e la pagina dedicata.
+         */
+        function gestisciRouting() {
+            const hash = window.location.hash;
+
+            // Verifica se l'hash corrisponde a un elemento specifico (es. #elemento-5)
+            if (hash.startsWith('#elemento-')) {
+                const id = parseInt(hash.replace('#elemento-', ''), 10);
+                const elementoTrovato = datiQuadrotti.find(item => item.id === id);
+
+                if (elementoTrovato) {
+                    mostraPaginaDettaglio(elementoTrovato);
+                    return;
+                }
+            }
+
+            // Altrimenti mostra la pagina principale con le 3 sezioni
+            mostraPaginaPrincipale(hash);
+        }
+
+        /**
+         * Mostra la pagina dedicata al singolo quadrotto selezionato
+         */
+        function mostraPaginaDettaglio(item) {
+            // Nasconde la vista principale e mostra quella di dettaglio
+            mainView.classList.add('hidden');
+            detailView.classList.remove('hidden');
+
+            // Popola i dati nella vista di dettaglio
+            document.getElementById('detail-badge').textContent = item.categoria;
+            document.getElementById('detail-title').textContent = item.titolo;
+            document.getElementById('detail-summary').textContent = item.riassunto;
+            document.getElementById('detail-description').textContent = item.descrizione;
+            document.getElementById('detail-counter').textContent = `${item.id} / ${datiQuadrotti.length}`;
+            
+            // Imposta icona
+            const iconBox = document.getElementById('detail-icon-box');
+            iconBox.innerHTML = `<i class="ph ${item.icona}"></i>`;
+
+            // Imposta immagine con fallback di sicurezza
+            const imgEl = document.getElementById('detail-image');
+            imgEl.src = item.immagine;
+            imgEl.alt = item.titolo;
+            imgEl.onerror = function() {
+                this.src = `https://placehold.co/1000x500/334155/ffffff?text=Elemento+${item.id}`;
+            };
+
+            // Popola le specifiche tecniche
+            const specsContainer = document.getElementById('detail-specs');
+            specsContainer.innerHTML = item.specifiche.map(spec => `
+                <div class="bg-white p-3.5 rounded-xl border border-slate-200/80">
+                    <dt class="text-xs text-slate-500 font-medium">${spec.etichetta}</dt>
+                    <dd class="text-sm font-bold text-slate-900 mt-0.5">${spec.valore}</dd>
+                </div>
+            `).join('');
+
+            // Configura i pulsanti Precedente / Successivo
+            const btnPrev = document.getElementById('btn-prev-item');
+            const btnNext = document.getElementById('btn-next-item');
+
+            btnPrev.disabled = item.id <= 1;
+            btnPrev.onclick = () => {
+                if (item.id > 1) window.location.hash = `#elemento-${item.id - 1}`;
+            };
+
+            btnNext.disabled = item.id >= datiQuadrotti.length;
+            btnNext.onclick = () => {
+                if (item.id < datiQuadrotti.length) window.location.hash = `#elemento-${item.id + 1}`;
+            };
+
+            // Scorri immediatamente in cima alla pagina dedicata
+            window.scrollTo({ top: 0, behavior: 'instant' });
+        }
+
+        /**
+         * Mostra la pagina principale a 3 sezioni e scorre all'eventuale sezione richiesta
+         */
+        function mostraPaginaPrincipale(hash) {
+            detailView.classList.add('hidden');
+            mainView.classList.remove('hidden');
+
+            if (hash && document.querySelector(hash)) {
+                setTimeout(() => {
+                    const target = document.querySelector(hash);
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth' });
+                    }
+                }, 50);
+            }
+        }
+
+        /**
+         * Funzione richiamata dal pulsante "Torna alla griglia"
+         * Riporta l'utente esattamente alla Sezione 2
+         */
+        function tornaAllaGriglia() {
+            window.location.hash = '#sezione-2';
+        }
+
+        /**
+         * Funzione per la barra di navigazione superiore
+         */
+        function navigaASezione(idSezione) {
+            // Se ci troviamo nella pagina di dettaglio, cambiamo l'hash per tornare alla home
+            if (!detailView.classList.contains('hidden')) {
+                window.location.hash = `#${idSezione}`;
+            } else {
+                // Se siamo già nella home, aggiorniamo l'hash e scorriamo fluidamente
+                history.pushState(null, null, `#${idSezione}`);
+                const target = document.getElementById(idSezione);
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            }
+        }
+
+        /**
+         * Gestione Menu Mobile
+         */
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        function toggleMobileMenu() {
+            mobileMenu.classList.toggle('hidden');
+        }
+
+        mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+
+        /**
+         * Gestione invio form di contatto (Sezione 3)
+         */
+        function gestisciInvioForm(event) {
+            event.preventDefault();
+            const form = document.getElementById('contact-form');
+            const feedback = document.getElementById('form-feedback');
+            
+            form.reset();
+            feedback.classList.remove('hidden');
+            
+            setTimeout(() => {
+                feedback.classList.add('hidden');
+            }, 5000);
+        }
+
+        // Ascolta i cambiamenti dell'hash nell'URL (inclusi i tasti Indietro/Avanti del browser)
+        window.addEventListener('hashchange', gestisciRouting);
+
+        // Inizializzazione al caricamento della pagina
+        window.addEventListener('DOMContentLoaded', () => {
+            renderizzaGriglia();
+            gestisciRouting();
+        });
+    </script>
+</body>
+</html>
