@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Progetto Web - 3 Sezioni & 15 Quadrotti</title>
+  <style>
+    /* Variabili e Reset */
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --bg-light: #f8fafc;
+      --bg-white: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+      --shadow-hover: 0 12px 20px -5px rgba(37, 99, 235, 0.15);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text-main);
+      background-color: var(--bg-light);
+      line-height: 1.6;
+    }
+
+    /* Navbar Fissa */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      z-index: 1000;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    /* Sezioni Generali */
+    section {
+      min-height: 100vh;
+      padding: 6rem 2rem 4rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    /* Sezione 1: Hero */
+    #sezione-1 {
+      text-align: center;
+      align-items: center;
+    }
+
+    #sezione-1 h1 {
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.2rem;
+      line-height: 1.15;
+    }
+
+    #sezione-1 p {
+      font-size: 1.2rem;
+      color: var(--text-muted);
+      max-width: 650px;
+      margin-bottom: 2.5rem;
+    }
+
+    .btn {
+      display: inline-block;
+      background-color: var(--primary);
+      color: #fff;
+      padding: 0.85rem 1.8rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.2s, transform 0.1s;
+    }
+
+    .btn:hover {
+      background-color: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--bg-light);
+      color: var(--primary);
+    }
+
+    /* Sezione 2: Griglia 15 Quadrotti */
+    #sezione-2 {
+      justify-content: flex-start;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .section-header h2 {
+      font-size: 2.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+    }
+
+    .grid-15 {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 1.5rem;
+      width: 100%;
+    }
+
+    /* Desktop: 5 colonne x 3 righe perfette per 15 elementi */
+    @media (min-width: 1100px) {
+      .grid-15 {
+        grid-template-columns: repeat(5, 1fr);
+      }
+    }
+
+    .quadrotto {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      aspect-ratio: 1 / 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: all 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .quadrotto:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--primary);
+    }
+
+    .quadrotto-num {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: #eff6ff;
+      padding: 0.25rem 0.65rem;
+      border-radius: 20px;
+      align-self: flex-start;
+    }
+
+    .quadrotto-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-top: 0.5rem;
+    }
+
+    .quadrotto-sub {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Sezione 3: Info & Contatti */
+    #sezione-3 {
+      text-align: center;
+      border-top: 1px solid var(--border);
+    }
+
+    .info-box {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 3rem 2rem;
+      max-width: 750px;
+      margin: 0 auto;
+      box-shadow: var(--shadow);
+    }
+
+    /* Vista Pagina Dedicata (Nascosta di default) */
+    #detail-view {
+      display: none;
+      min-height: 100vh;
+      padding: 6rem 2rem 4rem;
+      max-width: 900px;
+      margin: 0 auto;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .detail-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      margin-top: 1.5rem;
+    }
+
+    .detail-banner {
+      height: 240px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 3rem;
+      font-weight: 800;
+    }
+
+    .detail-body {
+      padding: 2.5rem;
+    }
+
+    .detail-meta {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      background: #eff6ff;
+      color: var(--primary);
+      padding: 0.3rem 0.8rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .detail-body h1 {
+      font-size: 2.2rem;
+      margin-bottom: 1rem;
+    }
+
+    .detail-body p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .detail-specs {
+      background: var(--bg-light);
+      padding: 1.5rem;
+      border-radius: 10px;
+      margin-bottom: 2rem;
+      border: 1px solid var(--border);
+    }
+
+    .detail-specs h3 {
+      font-size: 1rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .detail-specs ul {
+      list-style-position: inside;
+      color: var(--text-muted);
+    }
+
+    .detail-nav-buttons {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 600px) {
+      .nav-links { gap: 1rem; font-size: 0.85rem; }
+      section { padding: 5rem 1.2rem 3rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigazione Principale -->
+  <nav>
+    <a href="#" class="logo" onclick="mostraHome(event)">MioProgetto</a>
+    <ul class="nav-links" id="main-nav-links">
+      <li><a href="#sezione-1" onclick="vaiASezione(event, 'sezione-1')">1. Introduzione</a></li>
+      <li><a href="#sezione-2" onclick="vaiASezione(event, 'sezione-2')">2. Esplora (15)</a></li>
+      <li><a href="#sezione-3" onclick="vaiASezione(event, 'sezione-3')">3. Contatti</a></li>
+    </ul>
+  </nav>
+
+  <!-- CONTENITORE PRINCIPALE (3 SEZIONI) -->
+  <main id="home-view">
+    
+    <!-- SEZIONE 1: Introduzione -->
+    <section id="sezione-1">
+      <h1>Esplora la Collezione<br>in Tre Semplici Passi</h1>
+      <p>Benvenuto nella pagina principale suddivisa in tre sezioni. Scorri verso il basso per accedere alla griglia interattiva composta da 15 elementi selezionabili.</p>
+      <a href="#sezione-2" class="btn">Vai ai 15 Quadrotti ↓</a>
+    </section>
+
+    <!-- SEZIONE 2: Griglia 15 Quadrotti -->
+    <section id="sezione-2">
+      <div class="section-header">
+        <h2>Seleziona un Quadrotto</h2>
+        <p>Clicca su uno qualsiasi dei 15 riquadri per aprire la relativa pagina descrittiva dedicata.</p>
+      </div>
+      
+      <!-- La griglia viene popolata automaticamente da JavaScript -->
+      <div class="grid-15" id="grid-container"></div>
+    </section>
+
+    <!-- SEZIONE 3: Informazioni e Contatti -->
+    <section id="sezione-3">
+      <div class="info-box">
+        <h2>Informazioni sul Progetto</h2>
+        <p style="color: var(--text-muted); margin: 1rem 0 1.5rem;">
+          Questa struttura è progettata per essere ospitata gratuitamente su GitHub Pages senza errori di routing. Ogni elemento genera un URL univoco condivisibile.
+        </p>
+        <p style="font-weight: 600;">Email: info@tuodominio.it</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- PAGINA DESCRITTIVA DEDICATA AL SINGOLO QUADROTTO -->
+  <div id="detail-view">
+    <button class="btn btn-outline" onclick="tornaAllaGriglia()">← Torna alla griglia</button>
+    
+    <div class="detail-card">
+      <div class="detail-banner" id="detail-banner">#01</div>
+      <div class="detail-body">
+        <div class="detail-meta">
+          <span class="badge" id="detail-category">Categoria</span>
+          <span class="badge" id="detail-id-badge">Elemento 1 di 15</span>
+        </div>
+        <h1 id="detail-title">Titolo Elemento</h1>
+        <p id="detail-description">Descrizione completa dell'elemento selezionato.</p>
+        
+        <div class="detail-specs">
+          <h3>Dettagli e Specifiche:</h3>
+          <ul id="detail-specs-list"></ul>
+        </div>
+
+        <div class="detail-nav-buttons">
+          <button class="btn btn-outline" id="prev-btn">← Precedente</button>
+          <button class="btn" id="next-btn">Successivo →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // DATI DEI 15 QUADROTTI (Personalizza qui titoli, testi, colori e dettagli)
+    // =========================================================================
+    const datiQuadrotti = [
+      {
+        id: 1,
+        titolo: "Quadrotto 01",
+        categoria: "Design",
+        riassunto: "Breve anteprima del primo elemento della griglia.",
+        descrizione: "Questa è la pagina descrittiva dedicata al Quadrotto 01. Qui puoi inserire testi approfonditi, spiegazioni dettagliate, storie o caratteristiche specifiche relative a questa voce.",
+        colore: "linear-gradient(135deg, #2563eb, #3b82f6)",
+        specifiche: ["Caratteristica principale A", "Anno di riferimento: 2026", "Stato: Attivo e verificato"]
+      },
+      {
+        id: 2,
+        titolo: "Quadrotto 02",
+        categoria: "Sviluppo",
+        riassunto: "Breve anteprima del secondo elemento selezionabile.",
+        descrizione: "Pagina dedicata al Quadrotto 02. Il sistema di navigazione aggiorna automaticamente l'indirizzo nel browser permettendo di condividere il link diretto a questa scheda.",
+        colore: "linear-gradient(135deg, #059669, #10b981)",
+        specifiche: ["Architettura modulare", "Compatibilità multi-dispositivo", "Tempo di caricamento istantaneo"]
+      },
+      {
+        id: 3,
+        titolo: "Quadrotto 03",
+        categoria: "Strategia",
+        riassunto: "Scopri i dettagli del terzo elemento della collezione.",
+        descrizione: "Contenuto completo per il Quadrotto 03. Puoi modificare facilmente questo testo direttamente nell'array 'datiQuadrotti' all'interno del codice HTML.",
+        colore: "linear-gradient(135deg, #7c3aed, #8b5cf6)",
+        specifiche: ["Analisi approfondita", "Obiettivi a lungo termine", "Metriche di performance"]
+      },
+      {
+        id: 4,
+        titolo: "Quadrotto 04",
+        categoria: "Innovazione",
+        riassunto: "Esplora le funzionalità del quarto riquadro.",
+        descrizione: "Scheda tecnica e narrativa per il Quadrotto 04. Ogni scheda dispone anche dei pulsanti Precedente e Successivo in fondo alla pagina.",
+        colore: "linear-gradient(135deg, #db2777, #ec4899)",
+        specifiche: ["Tecnologia di nuova generazione", "Interfaccia intuitiva", "Supporto completo"]
+      },
+      {
+        id: 5,
+        titolo: "Quadrotto 05",
+        categoria: "Ricerca",
+        riassunto: "Quinto elemento della prima riga su desktop.",
+        descrizione: "Descrizione estesa del Quadrotto 05. Su schermi desktop, questo elemento completa la prima riga della griglia da 5 colonne.",
+        colore: "linear-gradient(135deg, #d97706, #f59e0b)",
+        specifiche: ["Dati validati", "Metodologia standard", "Documentazione allegata"]
+      },
+      {
+        id: 6,
+        titolo: "Quadrotto 06",
+        categoria: "Design",
+        riassunto: "Sesto elemento con scheda informativa dedicata.",
+        descrizione: "Pagina informativa relativa al Quadrotto 06. Cliccando su 'Torna alla griglia' verrai riportato esattamente alla seconda sezione.",
+        colore: "linear-gradient(135deg, #0891b2, #06b6d4)",
+        specifiche: ["Layout responsivo", "Tipografia ad alta leggibilità", "Contrasto ottimizzato"]
+      },
+      {
+        id: 7,
+        titolo: "Quadrotto 07",
+        categoria: "Sviluppo",
+        riassunto: "Settimo riquadro interattivo della collezione.",
+        descrizione: "Approfondimento completo dedicato al Quadrotto 07. Ideale per cataloghi, portfolio, schede prodotto o percorsi didattici.",
+        colore: "linear-gradient(135deg, #4f46e5, #6366f1)",
+        specifiche: ["Zero dipendenze esterne", "Codice HTML/CSS/JS puro", "Pronto per GitHub Pages"]
+      },
+      {
+        id: 8,
+        titolo: "Quadrotto 08",
+        categoria: "Strategia",
+        riassunto: "Ottavo elemento centrale della griglia.",
+        descrizione: "Dettagli completi dell'ottavo elemento. La navigazione tramite tasti Indietro e Avanti del browser funziona nativamente.",
+        colore: "linear-gradient(135deg, #be123c, #e11d48)",
+        specifiche: ["Punto focale del progetto", "Integrazione semplice", "Scalabilità garantita"]
+      },
+      {
+        id: 9,
+        titolo: "Quadrotto 09",
+        categoria: "Innovazione",
+        riassunto: "Nono riquadro con descrizione approfondita.",
+        descrizione: "Contenuto dedicato al Quadrotto 09. Puoi aggiungere quante righe di descrizione desideri per ogni singolo elemento.",
+        colore: "linear-gradient(135deg, #0d9488, #14b8a6)",
+        specifiche: ["Processo ottimizzato", "Risultati misurabili", "Aggiornamento continuo"]
+      },
+      {
+        id: 10,
+        titolo: "Quadrotto 10",
+        categoria: "Ricerca",
+        riassunto: "Decimo elemento che chiude la seconda riga.",
+        descrizione: "Pagina dedicata al Quadrotto 10. Struttura chiara, pulita e focalizzata sui contenuti.",
+        colore: "linear-gradient(135deg, #ea580c, #f97316)",
+        specifiche: ["Analisi comparativa", "Standard qualitativi", "Revisione completata"]
+      },
+      {
+        id: 11,
+        titolo: "Quadrotto 11",
+        categoria: "Design",
+        riassunto: "Undicesimo elemento della griglia interattiva.",
+        descrizione: "Scheda descrittiva completa del Quadrotto 11. Perfetta per presentare casi studio o moduli specifici.",
+        colore: "linear-gradient(135deg, #2563eb, #60a5fa)",
+        specifiche: ["Estetica minimalista", "Focus sul contenuto", "Navigazione fluida"]
+      },
+      {
+        id: 12,
+        titolo: "Quadrotto 12",
+        categoria: "Sviluppo",
+        riassunto: "Dodicesimo riquadro cliccabile.",
+        descrizione: "Informazioni dettagliate per il Quadrotto 12. Tutto è contenuto in un singolo file index.html facile da gestire.",
+        colore: "linear-gradient(135deg, #16a34a, #4ade80)",
+        specifiche: ["Manutenzione semplificata", "Velocità massima", "Nessun database richiesto"]
+      },
+      {
+        id: 13,
+        titolo: "Quadrotto 13",
+        categoria: "Strategia",
+        riassunto: "Tredicesimo elemento con scheda dedicata.",
+        descrizione: "Pagina di dettaglio per il Quadrotto 13. Puoi personalizzare anche il colore del banner superiore per ciascun quadrotto.",
+        colore: "linear-gradient(135deg, #9333ea, #c084fc)",
+        specifiche: ["Pianificazione avanzata", "Struttura flessibile", "Alta affidabilità"]
+      },
+      {
+        id: 14,
+        titolo: "Quadrotto 14",
+        categoria: "Innovazione",
+        riassunto: "Quattordicesimo riquadro della collezione.",
+        descrizione: "Descrizione completa del Quadrotto 14. Mancano solo due elementi al completamento della griglia da 15.",
+        colore: "linear-gradient(135deg, #e11d48, #fb7185)",
+        specifiche: ["Soluzione creativa", "Esperienza utente curata", "Design adattivo"]
+      },
+      {
+        id: 15,
+        titolo: "Quadrotto 15",
+        categoria: "Conclusione",
+        riassunto: "Quindicesimo e ultimo elemento della griglia.",
+        descrizione: "Pagina descrittiva dedicata al Quadrotto 15, l'ultimo elemento della griglia. Usa i pulsanti qui sotto per tornare indietro o rientrare nella panoramica principale.",
+        colore: "linear-gradient(135deg, #1e293b, #475569)",
+        specifiche: ["Elemento finale della serie", "Riepilogo completo", "Pronto per la pubblicazione"]
+      }
+    ];
+
+    // =========================================================================
+    // LOGICA DI RENDERING E NAVIGAZIONE
+    // =========================================================================
+    const gridContainer = document.getElementById('grid-container');
+    const homeView = document.getElementById('home-view');
+    const detailView = document.getElementById('detail-view');
+
+    // Genera i 15 quadrotti nella Sezione 2
+    function generaGriglia() {
+      gridContainer.innerHTML = '';
+      datiQuadrotti.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'quadrotto';
+        card.setAttribute('role', 'button');
+        card.setAttribute('tabindex', '0');
+        
+        const numeroFormattato = String(item.id).padStart(2, '0');
+        card.innerHTML = `
+          <span class="quadrotto-num">#${numeroFormattato}</span>
+          <div>
+            <div class="quadrotto-title">${item.titolo}</div>
+            <div class="quadrotto-sub">${item.riassunto}</div>
+          </div>
+        `;
+
+        card.addEventListener('click', () => apriDettaglio(item.id));
+        card.addEventListener('keypress', (e) => {
+          if (e.key === 'Enter') apriDettaglio(item.id);
+        });
+
+        gridContainer.appendChild(card);
+      });
+    }
+
+    // Apre la pagina descrittiva dedicata al quadrotto cliccato
+    function apriDettaglio(id, aggiornaHash = true) {
+      const item = datiQuadrotti.find(q => q.id === id);
+      if (!item) return;
+
+      // Popola i contenuti della pagina dedicata
+      const numeroFormattato = String(item.id).padStart(2, '0');
+      const banner = document.getElementById('detail-banner');
+      banner.textContent = `#${numeroFormattato}`;
+      banner.style.background = item.colore;
+
+      document.getElementById('detail-category').textContent = item.categoria;
+      document.getElementById('detail-id-badge').textContent = `Elemento ${item.id} di ${datiQuadrotti.length}`;
+      document.getElementById('detail-title').textContent = item.titolo;
+      document.getElementById('detail-description').textContent = item.descrizione;
+
+      const specsList = document.getElementById('detail-specs-list');
+      specsList.innerHTML = item.specifiche.map(spec => `<li>${spec}</li>`).join('');
+
+      // Gestione pulsanti Precedente / Successivo
+      const prevBtn = document.getElementById('prev-btn');
+      const nextBtn = document.getElementById('next-btn');
+
+      prevBtn.disabled = item.id === 1;
+      prevBtn.style.opacity = item.id === 1 ? '0.4' : '1';
+      prevBtn.onclick = () => { if (item.id > 1) apriDettaglio(item.id - 1); };
+
+      nextBtn.disabled = item.id === datiQuadrotti.length;
+      nextBtn.style.opacity = item.id === datiQuadrotti.length ? '0.4' : '1';
+      nextBtn.onclick = () => { if (item.id < datiQuadrotti.length) apriDettaglio(item.id + 1); };
+
+      // Cambia vista
+      homeView.style.display = 'none';
+      detailView.style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'instant' });
+
+      if (aggiornaHash) {
+        history.pushState({ quadrottoId: id }, '', `#quadrotto-${id}`);
+      }
+    }
+
+    // Torna alla griglia (Sezione 2)
+    function tornaAllaGriglia() {
+      detailView.style.display = 'none';
+      homeView.style.display = 'block';
+      history.pushState(null, '', '#sezione-2');
+      document.getElementById('sezione-2').scrollIntoView({ behavior: 'instant' });
+    }
+
+    // Torna all'inizio della Home
+    function mostraHome(e) {
+      if (e) e.preventDefault();
+      detailView.style.display = 'none';
+      homeView.style.display = 'block';
+      history.pushState(null, '', window.location.pathname);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Gestisce i click sulla navbar anche quando ci si trova dentro una pagina dettaglio
+    function vaiASezione(e, sectionId) {
+      e.preventDefault();
+      detailView.style.display = 'none';
+      homeView.style.display = 'block';
+      history.pushState(null, '', `#${sectionId}`);
+      const target = document.getElementById(sectionId);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    // Gestisce i pulsanti Indietro/Avanti del browser e i link diretti
+    function controllaUrl() {
+      const hash = window.location.hash;
+      if (hash.startsWith('#quadrotto-')) {
+        const id = parseInt(hash.replace('#quadrotto-', ''), 10);
+        if (id >= 1 && id <= datiQuadrotti.length) {
+          apriDettaglio(id, false);
+          return;
+        }
+      }
+      detailView.style.display = 'none';
+      homeView.style.display = 'block';
+    }
+
+    window.addEventListener('popstate', controllaUrl);
+
+    // Inizializzazione
+    generaGriglia();
+    controllaUrl();
+  </script>
+</body>
+</html>
