@@ -426,7 +426,7 @@
     <a href="#" class="logo" onclick="mostraHome(event)">Digital Heritage</a>
     <ul class="nav-links" id="main-nav-links">
       <li><a href="#sezione-1" onclick="vaiASezione(event, 'sezione-1')">1. Introduzione</a></li>
-      <li><a href="#sezione-2" onclick="vaiASezione(event, 'sezione-2')">2. Collezione (25)</a></li>
+      <li><a href="#sezione-2" onclick="vaiASezione(event, 'sezione-2')">2. Servizi (25)</a></li>
       <li><a href="#sezione-3" onclick="vaiASezione(event, 'sezione-3')">3. Contatti</a></li>
     </ul>
   </nav>
@@ -436,15 +436,15 @@
     
     <!-- SEZIONE 1: Introduzione -->
     <section id="sezione-1">
-      <h1>Esplora il Patrimonio<br>Digitale e Culturale</h1>
-      <p>Benvenuto nella piattaforma espositiva suddivisa in tre sezioni. Scorri verso il basso per accedere alla griglia interattiva composta da 25 reperti ed elementi selezionabili.</p>
-      <a href="#sezione-2" class="btn">Vai ai 25 Quadrotti ↓</a>
+      <h1>La strumentazione disponibile</h1>
+      <p>Benvenuto nella piattaforma online suddivisa in tre sezioni. Scorri verso il basso per accedere alla sezione composta da 25 servizi.</p>
+      <a href="#sezione-2" class="btn">Vai ai servizi offerti ↓</a>
     </section>
 
     <!-- SEZIONE 2: Griglia 25 Quadrotti -->
     <section id="sezione-2">
       <div class="section-header">
-        <h2>Seleziona un Quadrotto</h2>
+        <h2>Seleziona un Servizio</h2>
         <p>Passa il cursore sui riquadri per ingrandirli e clicca per aprire la scheda descrittiva dedicata.</p>
       </div>
       
@@ -457,7 +457,7 @@
       <div class="info-box">
         <h2>Informazioni sul Progetto</h2>
         <p style="color: var(--text-muted); margin: 1rem 0 1.5rem;">
-          Archivio digitale progettato per la valorizzazione e la fruizione interattiva dei beni culturali. Ogni scheda genera un collegamento univoco condivisibile.
+          Database digitale progettato per la fruizione di servizi disponibili.
         </p>
         <p style="font-weight: 600;">Email: info@tuodominio.it</p>
       </div>
@@ -499,10 +499,10 @@
     const datiQuadrotti = [
       {
         id: 1,
-        titolo: "Quadrotto 01",
+        titolo: "KONTUR 3D RADAR compreso di accessori",
         categoria: "Sezione S1",
-        riassunto: "Scheda tecnica del primo elemento (S1_01).",
-        descrizione: "Questa è la pagina descrittiva dedicata al Quadrotto 01. Qui puoi inserire testi approfonditi, contesto tecnico o caratteristiche specifiche relative a questa voce.",
+        riassunto: "Scheda tecnica (S1_01).",
+        descrizione: "Geofisica multisensoriale e multicanale per supporto dell’archeologia preventiva. Georadar multi antenna con sistema di traino e pc di acquisizione/elaborazione dati. Compreso di Sistema track mobile di traino strumenti in campo.",
         immagine: "S1_01.png",
         specifiche: ["File associato: S1_01.png", "Stato: Attivo"]
       },
