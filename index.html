@@ -16,7 +16,7 @@
       --text-muted: #57534e;
       --border: #d6d3d1;
       --shadow: 0 4px 10px -1px rgba(28, 25, 23, 0.08), 0 2px 4px -2px rgba(28, 25, 23, 0.05);
-      --shadow-hover: 0 22px 35px -5px rgba(28, 25, 23, 0.25), 0 8px 15px -6px rgba(30, 64, 175, 0.2);
+      --shadow-hover: 0 22px 35px -5px rgba(28, 25, 23, 0.35), 0 8px 15px -6px rgba(30, 64, 175, 0.3);
     }
 
     * {
@@ -31,11 +31,11 @@
       color: var(--text-main);
       line-height: 1.6;
       
-      /* Sfondo con texture tema Digital-Cultural Heritage (Pergamena moderna + reticolo architettonico/digitale) */
+      /* Sfondo con texture tema Digital-Cultural Heritage */
       background-color: var(--bg-heritage);
       background-image: 
         radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.7) 0%, transparent 75%),
-        url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%239c8c74' stroke-width='0.75' stroke-opacity='0.22'%3E%3C!-- Reticolo geometrico rinascimentale/digitale --%3E%3Cpath d='M0 40h80M40 0v80'/%3E%3Ccircle cx='40' cy='40' r='28'/%3E%3Ccircle cx='40' cy='40' r='14' stroke-dasharray='2 3'/%3E%3Crect x='20' y='20' width='40' height='40' transform='rotate(45 40 40)'/%3E%3C!-- Nodi digitali negli angoli --%3E%3Ccircle cx='0' cy='0' r='2.5' fill='%239c8c74' fill-opacity='0.3'/%3E%3Ccircle cx='80' cy='0' r='2.5' fill='%239c8c74' fill-opacity='0.3'/%3E%3Ccircle cx='0' cy='80' r='2.5' fill='%239c8c74' fill-opacity='0.3'/%3E%3Ccircle cx='80' cy='80' r='2.5' fill='%239c8c74' fill-opacity='0.3'/%3E%3C/g%3E%3C/svg%3E");
+        url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%239c8c74' stroke-width='0.75' stroke-opacity='0.22'%3E%3Cpath d='M0 40h80M40 0v80'/%3E%3Ccircle cx='40' cy='40' r='28'/%3E%3Ccircle cx='40' cy='40' r='14' stroke-dasharray='2 3'/%3E%3Crect x='20' y='20' width='40' height='40' transform='rotate(45 40 40)'/%3E%3Ccircle cx='0' cy='0' r='2.5' fill='%239c8c74' fill-opacity='0.3'/%3E%3Ccircle cx='80' cy='0' r='2.5' fill='%239c8c74' fill-opacity='0.3'/%3E%3Ccircle cx='0' cy='80' r='2.5' fill='%239c8c74' fill-opacity='0.3'/%3E%3Ccircle cx='80' cy='80' r='2.5' fill='%239c8c74' fill-opacity='0.3'/%3E%3C/g%3E%3C/svg%3E");
       background-attachment: fixed;
     }
 
@@ -175,12 +175,14 @@
       }
     }
 
-    /* Singolo Quadrotto Bianco con Zoom 1.2x al passaggio del cursore */
+    /* Singolo Quadrotto con immagine di sfondo e overlay scuro per la leggibilità */
     .quadrotto {
-      background-color: #ffffff;
-      border: 1px solid rgba(214, 211, 209, 0.9);
+      background-color: #1c1917;
+      background-size: cover;
+      background-position: center;
+      border: 1px solid rgba(255, 255, 255, 0.2);
       border-radius: 14px;
-      padding: 1.5rem;
+      padding: 1.25rem;
       aspect-ratio: 1 / 1;
       display: flex;
       flex-direction: column;
@@ -189,8 +191,23 @@
       box-shadow: var(--shadow);
       position: relative;
       z-index: 1;
+      overflow: hidden;
       transform: scale(1);
       transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    /* Sfumatura scura sovrapposta all'immagine */
+    .quadrotto::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.15) 0%, rgba(0, 0, 0, 0.85) 100%);
+      z-index: 1;
+      transition: opacity 0.3s ease;
+    }
+
+    .quadrotto:hover::before {
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.05) 0%, rgba(0, 0, 0, 0.9) 100%);
     }
 
     .quadrotto:hover,
@@ -202,11 +219,18 @@
       outline: none;
     }
 
+    /* Porta i testi sopra l'overlay scuro */
+    .quadrotto > * {
+      position: relative;
+      z-index: 2;
+    }
+
     .quadrotto-num {
-      font-size: 0.85rem;
+      font-size: 0.8rem;
       font-weight: 700;
-      color: var(--primary);
-      background: #eff6ff;
+      color: #ffffff;
+      background: rgba(30, 64, 175, 0.85);
+      backdrop-filter: blur(4px);
       padding: 0.25rem 0.65rem;
       border-radius: 20px;
       align-self: flex-start;
@@ -216,16 +240,18 @@
       font-size: 1.15rem;
       font-weight: 700;
       margin-top: 0.5rem;
-      color: var(--text-main);
+      color: #ffffff;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.6);
     }
 
     .quadrotto-sub {
       font-size: 0.85rem;
-      color: var(--text-muted);
+      color: #e7e5e4;
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.6);
     }
 
     /* Sezione 3: Info & Contatti */
@@ -269,13 +295,29 @@
     }
 
     .detail-banner {
-      height: 240px;
+      height: 280px;
       display: flex;
       align-items: center;
       justify-content: center;
       color: white;
       font-size: 3rem;
       font-weight: 800;
+      background-size: cover;
+      background-position: center;
+      text-shadow: 0 4px 12px rgba(0, 0, 0, 0.7);
+      position: relative;
+    }
+
+    .detail-banner::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.35);
+    }
+
+    .detail-banner span {
+      position: relative;
+      z-index: 2;
     }
 
     .detail-body {
@@ -391,7 +433,7 @@
     <button class="btn btn-outline" onclick="tornaAllaGriglia()">← Torna alla griglia</button>
     
     <div class="detail-card">
-      <div class="detail-banner" id="detail-banner">#01</div>
+      <div class="detail-banner" id="detail-banner"><span id="detail-banner-text">#01</span></div>
       <div class="detail-body">
         <div class="detail-meta">
           <span class="badge" id="detail-category">Categoria</span>
@@ -415,7 +457,7 @@
 
   <script>
     // =========================================================================
-    // DATI DEI 15 QUADROTTI (Personalizza qui titoli, testi, colori e dettagli)
+    // DATI DEI 15 QUADROTTI (con immagini casuali assegnate tramite seed)
     // =========================================================================
     const datiQuadrotti = [
       {
@@ -424,7 +466,7 @@
         categoria: "Archivio Storico",
         riassunto: "Breve anteprima del primo elemento della griglia.",
         descrizione: "Questa è la pagina descrittiva dedicata al Quadrotto 01. Qui puoi inserire testi approfonditi, contesto storico, digitalizzazioni o caratteristiche specifiche relative a questa voce.",
-        colore: "linear-gradient(135deg, #1e40af, #3b82f6)",
+        immagine: "https://picsum.photos/seed/heritage01/800/600",
         specifiche: ["Datazione: XVI Secolo", "Tipologia: Manoscritto digitalizzato", "Stato: Restaurato e catalogato"]
       },
       {
@@ -433,7 +475,7 @@
         categoria: "Rilievo 3D",
         riassunto: "Breve anteprima del secondo elemento selezionabile.",
         descrizione: "Pagina dedicata al Quadrotto 02. Il sistema di navigazione aggiorna automaticamente l'indirizzo nel browser permettendo di condividere il link diretto a questa scheda.",
-        colore: "linear-gradient(135deg, #065f46, #10b981)",
+        immagine: "https://picsum.photos/seed/heritage02/800/600",
         specifiche: ["Scansione fotogrammetrica", "Risoluzione ad alta densità", "Accesso aperto"]
       },
       {
@@ -442,232 +484,4 @@
         categoria: "Architettura",
         riassunto: "Scopri i dettagli del terzo elemento della collezione.",
         descrizione: "Contenuto completo per il Quadrotto 03. Puoi modificare facilmente questo testo direttamente nell'array 'datiQuadrotti' all'interno del codice HTML.",
-        colore: "linear-gradient(135deg, #5b21b6, #8b5cf6)",
-        specifiche: ["Planimetria storica", "Ricostruzione virtuale", "Fonti documentarie"]
-      },
-      {
-        id: 4,
-        titolo: "Quadrotto 04",
-        categoria: "Epigrafia",
-        riassunto: "Esplora le funzionalità del quarto riquadro.",
-        descrizione: "Scheda tecnica e narrativa per il Quadrotto 04. Ogni scheda dispone anche dei pulsanti Precedente e Successivo in fondo alla pagina.",
-        colore: "linear-gradient(135deg, #9d174d, #ec4899)",
-        specifiche: ["Trascrizione diplomatica", "Analisi paleografica", "Collocazione museale"]
-      },
-      {
-        id: 5,
-        titolo: "Quadrotto 05",
-        categoria: "Cartografia",
-        riassunto: "Quinto elemento della prima riga su desktop.",
-        descrizione: "Descrizione estesa del Quadrotto 05. Su schermi desktop, questo elemento completa la prima riga della griglia da 5 colonne.",
-        colore: "linear-gradient(135deg, #b45309, #f59e0b)",
-        specifiche: ["Georeferenziazione GIS", "Scala originale", "Conservazione digitale"]
-      },
-      {
-        id: 6,
-        titolo: "Quadrotto 06",
-        categoria: "Archivio Storico",
-        riassunto: "Sesto elemento con scheda informativa dedicata.",
-        descrizione: "Pagina informativa relativa al Quadrotto 06. Cliccando su 'Torna alla griglia' verrai riportato esattamente alla seconda sezione.",
-        colore: "linear-gradient(135deg, #0e7490, #06b6d4)",
-        specifiche: ["Fondo librario antico", "Metadati Dublin Core", "Indice analitico"]
-      },
-      {
-        id: 7,
-        titolo: "Quadrotto 07",
-        categoria: "Rilievo 3D",
-        riassunto: "Settimo riquadro interattivo della collezione.",
-        descrizione: "Approfondimento completo dedicato al Quadrotto 07. Ideale per cataloghi, musei virtuali, schede reperto o percorsi didattici.",
-        colore: "linear-gradient(135deg, #3730a3, #6366f1)",
-        specifiche: ["Modello poligonale", "Texture PBR 4K", "Pronto per GitHub Pages"]
-      },
-      {
-        id: 8,
-        titolo: "Quadrotto 08",
-        categoria: "Architettura",
-        riassunto: "Ottavo elemento centrale della griglia.",
-        descrizione: "Dettagli completi dell'ottavo elemento. La navigazione tramite tasti Indietro e Avanti del browser funziona nativamente.",
-        colore: "linear-gradient(135deg, #9f1239, #e11d48)",
-        specifiche: ["Elemento centrale", "Analisi stratigrafica", "Tutela monumentale"]
-      },
-      {
-        id: 9,
-        titolo: "Quadrotto 09",
-        categoria: "Epigrafia",
-        riassunto: "Nono riquadro con descrizione approfondita.",
-        descrizione: "Contenuto dedicato al Quadrotto 09. Puoi aggiungere quante righe di descrizione desideri per ogni singolo elemento.",
-        colore: "linear-gradient(135deg, #115e59, #14b8a6)",
-        specifiche: ["Rilievo laser scanner", "Traduzione e commento", "Bibliografia"]
-      },
-      {
-        id: 10,
-        titolo: "Quadrotto 10",
-        categoria: "Cartografia",
-        riassunto: "Decimo elemento che chiude la seconda riga.",
-        descrizione: "Pagina dedicata al Quadrotto 10. Struttura chiara, pulita e focalizzata sui contenuti.",
-        colore: "linear-gradient(135deg, #c2410c, #f97316)",
-        specifiche: ["Toponomastica storica", "Confronto diacronico", "Scheda ICCD"]
-      },
-      {
-        id: 11,
-        titolo: "Quadrotto 11",
-        categoria: "Archivio Storico",
-        riassunto: "Undicesimo elemento della griglia interattiva.",
-        descrizione: "Scheda descrittiva completa del Quadrotto 11. Perfetta per presentare casi studio o reperti specifici.",
-        colore: "linear-gradient(135deg, #1d4ed8, #60a5fa)",
-        specifiche: ["Acquisizione multispettrale", "Leggibilità ottimizzata", "Catalogazione"]
-      },
-      {
-        id: 12,
-        titolo: "Quadrotto 12",
-        categoria: "Rilievo 3D",
-        riassunto: "Dodicesimo riquadro cliccabile.",
-        descrizione: "Informazioni dettagliate per il Quadrotto 12. Tutto è contenuto in un singolo file index.html facile da gestire.",
-        colore: "linear-gradient(135deg, #15803d, #4ade80)",
-        specifiche: ["Fruizione web", "Standard aperti", "Nessun database richiesto"]
-      },
-      {
-        id: 13,
-        titolo: "Quadrotto 13",
-        categoria: "Architettura",
-        riassunto: "Tredicesimo elemento con scheda dedicata.",
-        descrizione: "Pagina di dettaglio per il Quadrotto 13. Puoi personalizzare anche il colore del banner superiore per ciascun quadrotto.",
-        colore: "linear-gradient(135deg, #7e22ce, #c084fc)",
-        specifiche: ["Sezione prospettica", "Materiali costruttivi", "Stato di conservazione"]
-      },
-      {
-        id: 14,
-        titolo: "Quadrotto 14",
-        categoria: "Epigrafia",
-        riassunto: "Quattordicesimo riquadro della collezione.",
-        descrizione: "Descrizione completa del Quadrotto 14. Mancano solo due elementi al completamento della griglia da 15.",
-        colore: "linear-gradient(135deg, #be123c, #fb7185)",
-        specifiche: ["Supporto lapideo", "Dimensioni e misure", "Provenienza"]
-      },
-      {
-        id: 15,
-        titolo: "Quadrotto 15",
-        categoria: "Sintesi",
-        riassunto: "Quindicesimo e ultimo elemento della griglia.",
-        descrizione: "Pagina descrittiva dedicata al Quadrotto 15, l'ultimo elemento della griglia. Usa i pulsanti qui sotto per tornare indietro o rientrare nella panoramica principale.",
-        colore: "linear-gradient(135deg, #292524, #57534e)",
-        specifiche: ["Elemento finale della serie", "Riepilogo collezione", "Pronto per la pubblicazione"]
-      }
-    ];
-
-    // =========================================================================
-    // LOGICA DI RENDERING E NAVIGAZIONE
-    // =========================================================================
-    const gridContainer = document.getElementById('grid-container');
-    const homeView = document.getElementById('home-view');
-    const detailView = document.getElementById('detail-view');
-
-    function generaGriglia() {
-      gridContainer.innerHTML = '';
-      datiQuadrotti.forEach(item => {
-        const card = document.createElement('div');
-        card.className = 'quadrotto';
-        card.setAttribute('role', 'button');
-        card.setAttribute('tabindex', '0');
-        
-        const numeroFormattato = String(item.id).padStart(2, '0');
-        card.innerHTML = `
-          <span class="quadrotto-num">#${numeroFormattato}</span>
-          <div>
-            <div class="quadrotto-title">${item.titolo}</div>
-            <div class="quadrotto-sub">${item.riassunto}</div>
-          </div>
-        `;
-
-        card.addEventListener('click', () => apriDettaglio(item.id));
-        card.addEventListener('keypress', (e) => {
-          if (e.key === 'Enter') apriDettaglio(item.id);
-        });
-
-        gridContainer.appendChild(card);
-      });
-    }
-
-    function apriDettaglio(id, aggiornaHash = true) {
-      const item = datiQuadrotti.find(q => q.id === id);
-      if (!item) return;
-
-      const numeroFormattato = String(item.id).padStart(2, '0');
-      const banner = document.getElementById('detail-banner');
-      banner.textContent = `#${numeroFormattato}`;
-      banner.style.background = item.colore;
-
-      document.getElementById('detail-category').textContent = item.categoria;
-      document.getElementById('detail-id-badge').textContent = `Elemento ${item.id} di ${datiQuadrotti.length}`;
-      document.getElementById('detail-title').textContent = item.titolo;
-      document.getElementById('detail-description').textContent = item.descrizione;
-
-      const specsList = document.getElementById('detail-specs-list');
-      specsList.innerHTML = item.specifiche.map(spec => `<li>${spec}</li>`).join('');
-
-      const prevBtn = document.getElementById('prev-btn');
-      const nextBtn = document.getElementById('next-btn');
-
-      prevBtn.disabled = item.id === 1;
-      prevBtn.style.opacity = item.id === 1 ? '0.4' : '1';
-      prevBtn.onclick = () => { if (item.id > 1) apriDettaglio(item.id - 1); };
-
-      nextBtn.disabled = item.id === datiQuadrotti.length;
-      nextBtn.style.opacity = item.id === datiQuadrotti.length ? '0.4' : '1';
-      nextBtn.onclick = () => { if (item.id < datiQuadrotti.length) apriDettaglio(item.id + 1); };
-
-      homeView.style.display = 'none';
-      detailView.style.display = 'block';
-      window.scrollTo({ top: 0, behavior: 'instant' });
-
-      if (aggiornaHash) {
-        history.pushState({ quadrottoId: id }, '', `#quadrotto-${id}`);
-      }
-    }
-
-    function tornaAllaGriglia() {
-      detailView.style.display = 'none';
-      homeView.style.display = 'block';
-      history.pushState(null, '', '#sezione-2');
-      document.getElementById('sezione-2').scrollIntoView({ behavior: 'instant' });
-    }
-
-    function mostraHome(e) {
-      if (e) e.preventDefault();
-      detailView.style.display = 'none';
-      homeView.style.display = 'block';
-      history.pushState(null, '', window.location.pathname);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function vaiASezione(e, sectionId) {
-      e.preventDefault();
-      detailView.style.display = 'none';
-      homeView.style.display = 'block';
-      history.pushState(null, '', `#${sectionId}`);
-      const target = document.getElementById(sectionId);
-      if (target) {
-        target.scrollIntoView({ behavior: 'smooth' });
-      }
-    }
-
-    function controllaUrl() {
-      const hash = window.location.hash;
-      if (hash.startsWith('#quadrotto-')) {
-        const id = parseInt(hash.replace('#quadrotto-', ''), 10);
-        if (id >= 1 && id <= datiQuadrotti.length) {
-          apriDettaglio(id, false);
-          return;
-        }
-      }
-      detailView.style.display = 'none';
-      homeView.style.display = 'block';
-    }
-
-    window.addEventListener('popstate', controllaUrl);
-
-    generaGriglia();
-    controllaUrl();
-  </script>
-</body>
-</html>
+        immagine: "
